@@ -20,29 +20,38 @@ class ImportCatalogListController extends Controller
 {
     public function index()
     {
-        return view('simpleWorkflowReport::borrow-requests.import-catalog-list');
+        return view('SimpleWorkflowReportView::Core.BorrowRequest.import-catalog-list');
     }
 
     public function importCatalogListFromExcel(Request $request)
     {
+        
         $file = $request->file('file');
-        $excel = Excel::read($file);
-        $catalogList = $excel->toArray()[0];
-        foreach ($catalogList as $item) {
+
+        $rows = Excel::toArray([], $file)[0];
+
+        // استخراج سرستون‌ها
+        $headers = array_map(function ($header) {
+            return strtoupper(trim(str_replace('*', '', $header)));
+        }, array_shift($rows));
+
+        // تبدیل هر ردیف به آرایه associative
+        foreach ($rows  as $row) {
+            $item = array_combine($headers, $row);
             $catalog = Catalog_list::updateOrCreate(
                 [
-                    'name' => $item['name'],
-                    'description' => $item['description'],
-                    'number' => $item['number'],
-                    'category' => $item['category'],
-                    'model' => $item['model'],
+                    'name' => $item['NAME'],
+                    'description' => $item['DESCRIPTION'],
+                    'number' => $item['NUMBER'],
+                    'category' => $item['CATEGORIES'],
+                    'model' => $item['MODEL'],
                 ],
                 [
-                    'name' => $item['name'],
-                    'description' => $item['description'],
-                    'number' => $item['number'],
-                    'category' => $item['category'],
-                    'model' => $item['model'],
+                    'name' => $item['NAME'],
+                    'description' => $item['DESCRIPTION'],
+                    'number' => $item['NUMBER'],
+                    'category' => $item['CATEGORIES'],
+                    'model' => $item['MODEL'],
                 ]
             );
         }

@@ -45,7 +45,7 @@ class ConsumablePartStatusHistoryController extends Controller
 
     public function getHistoryOfConsumablePartId($consumablePartId)
     {
-        $history = Consumable_parts_status_history::where('consumable_part_id', $consumablePartId)->get();
+        $history = Consumable_parts_status_history::where('consumable_part_id', $consumablePartId)->orderBy('created_at')->get();
         return $history;
     }
 

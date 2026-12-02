@@ -58,7 +58,7 @@ class BorrowRequestController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'item_name' => 'required|string',
+            // 'item_name' => 'required|string',
             'quantity' => 'required|numeric|min:1',
             'item_id' => 'nullable|string',
             'case_id' => 'nullable|integer',
@@ -70,7 +70,10 @@ class BorrowRequestController extends Controller
             'درخواست جدید تحویل کالای امانی بهتون ارجاع داده شد',
             route('simpleWorkflowReport.borrow-requests.index')
         );
-
+        $data['item_name'] = Catalog_list::where('id', $data['catalog_search'])->first()?->name;
+        if (!$data['item_name']) {
+            return redirect()->back()->with('warning', 'کالای انتخاب‌شده در فهرست موجود نیست. لطفا ابتدا آن را در فهرست کالاها ثبت کنید.');
+        }
         $data['requester_id'] = Auth::id();
         $data['created_by'] = Auth::id();
         $data['status'] = config('simpleWorkflowReport.borrow_requests.statuses.requested.key');

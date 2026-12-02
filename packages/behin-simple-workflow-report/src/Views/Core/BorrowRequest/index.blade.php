@@ -23,6 +23,15 @@
                             <div class="col-md-4">
                                 <label class="form-label">نام کالا</label>
                                 <input name="item_name" class="form-control" required>
+                                @include('SimpleWorkflowView::Core.Form.field-generator', [
+                                    'fieldName' => 'catalog_search',
+                                    'fieldId' => 'catalog_search',
+                                    'fieldClass' => 'col-sm-12 text-center',
+                                    'readOnly' => false,
+                                    'required' => false,
+                                    'fieldValue' => null,
+                                    'fieldValueAlt' => null,
+                                ])
                             </div>
                             <div class="col-md-2">
                                 <label class="form-label">تعداد</label>
@@ -87,7 +96,8 @@
                                 </td>
                                 <td>{{ $request->quantity }}</td>
                                 <td>
-                                    <span class="badge bg-secondary">{{ $statuses[$request->status]['label'] ?? $request->status }}</span>
+                                    <span
+                                        class="badge bg-secondary">{{ $statuses[$request->status]['label'] ?? $request->status }}</span>
                                     <div class="text-muted small">{{ $statuses[$request->status]['description'] ?? '' }}
                                     </div>
                                     @if ($request->status === 'not_available' && $request->not_available_note)
@@ -227,7 +237,8 @@
                                     <tr>
                                         <td>
                                             <div>{{ $request->item_name }}</div>
-                                            <div class="text-muted small">درخواست‌کننده: {{ getUserInfo($request->requester_id)?->name ?? '' }}</div>
+                                            <div class="text-muted small">درخواست‌کننده:
+                                                {{ getUserInfo($request->requester_id)?->name ?? '' }}</div>
                                         </td>
                                         <td>{{ $request->delivered_at ?? '' }}</td>
                                         <td>{{ $request->expected_return_date ?? '' }}</td>
@@ -344,7 +355,8 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="text-center text-muted">کالایی به‌عنوان موجود نیست ثبت نشده
+                                        <td colspan="6" class="text-center text-muted">کالایی به‌عنوان موجود نیست ثبت
+                                            نشده
                                             است.</td>
                                     </tr>
                                 @endforelse
