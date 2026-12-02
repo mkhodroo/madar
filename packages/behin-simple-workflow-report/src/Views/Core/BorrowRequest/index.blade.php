@@ -22,7 +22,7 @@
                             @csrf
                             <div class="col-md-4">
                                 <label class="form-label">نام کالا</label>
-                                <input name="item_name" class="form-control" required>
+                                {{-- <input name="item_name" class="form-control" required> --}}
                                 @include('SimpleWorkflowView::Core.Form.field-generator', [
                                     'fieldName' => 'catalog_search',
                                     'fieldId' => 'catalog_search',
