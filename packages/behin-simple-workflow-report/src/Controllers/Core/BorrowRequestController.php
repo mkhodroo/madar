@@ -59,7 +59,7 @@ class BorrowRequestController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            // 'item_name' => 'required|string',
+            'catalog_search' => 'required|string',
             'quantity' => 'required|numeric|min:1',
             'item_id' => 'nullable|string',
             'case_id' => 'nullable|integer',
