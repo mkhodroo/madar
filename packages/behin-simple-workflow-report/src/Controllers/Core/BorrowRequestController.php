@@ -59,7 +59,9 @@ class BorrowRequestController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'catalog_search' => 'required|string',
+            'item_source' => 'required|string',
+            'catalog_search' => 'required_with:item_name|string',
+            'item_name' => 'required_with:catalog_search|string',
             'quantity' => 'required|numeric|min:1',
             'item_id' => 'nullable|string',
             'case_id' => 'nullable|integer',
@@ -71,9 +73,11 @@ class BorrowRequestController extends Controller
             'درخواست جدید تحویل کالای امانی بهتون ارجاع داده شد',
             route('simpleWorkflowReport.borrow-requests.index')
         );
-        $data['item_name'] = Catalog_list::where('id', $data['catalog_search'])->first()?->name;
-        if (!$data['item_name']) {
-            return redirect()->back()->with('warning', 'کالای انتخاب‌شده در فهرست موجود نیست. لطفا ابتدا آن را در فهرست کالاها ثبت کنید.');
+        if($data['item_source'] === 'catalog' && $data['catalog_search']) {
+            $data['item_name'] = Catalog_list::where('id', $data['catalog_search'])->first()?->name;
+        }
+        if ($data['item_source'] === 'manual' && !$data['item_name']) {
+            return redirect()->back()->with('warning', 'نام کالا یا کاتالوگ اجباریست');
         }
         $data['requester_id'] = Auth::id();
         $data['created_by'] = Auth::id();

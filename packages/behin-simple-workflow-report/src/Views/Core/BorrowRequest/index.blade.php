@@ -9,6 +9,9 @@
     @if (session('warning'))
         <div class="alert alert-warning">{{ session('warning') }}</div>
     @endif
+    @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
 
     @if (!access('انبار گردانی کالاهای امانی'))
 
@@ -20,19 +23,58 @@
                         <form method="POST" action="{{ route('simpleWorkflowReport.borrow-requests.store') }}"
                             class="row g-2">
                             @csrf
-                            <div class="col-md-4">
-                                <label class="form-label">نام کالا</label>
-                                {{-- <input name="item_name" class="form-control" required> --}}
-                                @include('SimpleWorkflowView::Core.Form.field-generator', [
-                                    'fieldName' => 'catalog_search',
-                                    'fieldId' => 'catalog_search',
-                                    'fieldClass' => 'col-sm-12 text-center',
-                                    'readOnly' => false,
-                                    'required' => false,
-                                    'fieldValue' => null,
-                                    'fieldValueAlt' => null,
-                                ])
+                            <div class="col-12">
+                                <label class="form-label d-block">روش انتخاب کالا</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_manual" value="manual">
+                                    <label class="form-check-label" for="item_source_manual">نام کالا</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_catalog" value="catalog" checked>
+                                    <label class="form-check-label" for="item_source_catalog">کاتالوگ</label>
+                                </div>
                             </div>
+                            <div class="col-md-4">
+                                <div id="manual_item_field" class="d-none">
+                                    <label class="form-label" for="item_name">نام کالا</label>
+                                    <input name="item_name" id="item_name" class="form-control" disabled>
+                                </div>
+                                <div id="catalog_item_field">
+                                    @include('SimpleWorkflowView::Core.Form.field-generator', [
+                                        'fieldName' => 'catalog_search',
+                                        'fieldId' => 'catalog_search',
+                                        'fieldClass' => 'col-sm-12 text-center',
+                                        'readOnly' => false,
+                                        'required' => false,
+                                        'fieldValue' => null,
+                                        'fieldValueAlt' => null,
+                                    ])
+                                </div>
+                            </div>
+                            <script>
+                                (() => {
+                                    const manualChoice = document.getElementById('item_source_manual');
+                                    const catalogChoice = document.getElementById('item_source_catalog');
+                                    const manualField = document.getElementById('manual_item_field');
+                                    const catalogField = document.getElementById('catalog_item_field');
+                                    const itemName = document.getElementById('item_name');
+
+                                    const updateItemSource = () => {
+                                        const useManual = manualChoice.checked;
+                                        manualField.classList.toggle('d-none', !useManual);
+                                        catalogField.classList.toggle('d-none', useManual);
+                                        itemName.disabled = !useManual;
+                                        itemName.required = useManual;
+                                        catalogField.querySelectorAll('input, select, textarea').forEach((field) => {
+                                            field.disabled = useManual;
+                                        });
+                                    };
+
+                                    manualChoice.addEventListener('change', updateItemSource);
+                                    catalogChoice.addEventListener('change', updateItemSource);
+                                    updateItemSource();
+                                })();
+                            </script>
                             <div class="col-md-2">
                                 <label class="form-label">تعداد</label>
                                 <input name="quantity" class="form-control" type="number" min="1" required>
