@@ -407,6 +407,7 @@
                                         <th>سریال قطعه</th>
                                         <th>کارشناس مپا</th>
                                         <th>{{ trans('fields.done_at') }}</th>
+                                        <th>مدت زمان تست</th>
                                         <th>{{ trans('fields.repair_duration') }}</th>
                                         <th>{{ trans('fields.fix_report') }}</th>
                                         <th>{{ trans('fields.see_the_problem') }}</th>
@@ -427,6 +428,7 @@
                                                 <td>{{ getUserInfo($report->registered_by)->name ?? '-' }}</td>
                                                 <td>{{ $report->done_at ? toJalali((int) $report->done_at)->format('Y-m-d') : '' }}
                                                 </td>
+                                                <td>[[ $part->test_duration ]]</td>
                                                 <td>{{ $report->repair_duration }}</td>
                                                 <td>{{ $report->fix_report }}</td>
                                                 <td>{{ $report->see_the_problem }}</td>
