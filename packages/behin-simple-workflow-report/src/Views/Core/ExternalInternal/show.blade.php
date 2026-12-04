@@ -99,6 +99,7 @@
                             @csrf
                             @method('PUT')
                             <input type="hidden" name="form" value="customer_info">
+                            <input type="hidden" name="customer_id" value="{{ $customer['id'] }}">
                             <table class="table table-bordered">
                                 <tr>
                                     <td>

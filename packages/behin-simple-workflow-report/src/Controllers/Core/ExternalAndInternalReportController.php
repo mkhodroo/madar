@@ -61,6 +61,7 @@ class ExternalAndInternalReportController extends Controller
     {
         $mainCase = Cases::where('number', $caseNumber)->whereNull('parent_id')->first();
         $customer = [
+            'id' => $mainCase->getVariable('customer_id'),
             'name' => $mainCase->getVariable('customer_workshop_or_ceo_name'),
             'mobile' => $mainCase->getVariable('customer_mobile'),
             'city' => $mainCase->getVariable('customer_city'),
@@ -324,7 +325,7 @@ class ExternalAndInternalReportController extends Controller
                 if($request->has('customer_init_description')){
                     $case->saveVariable('customer_init_description', $request->customer_init_description);
                 }
-                $customerId = $case->getVariable('customer_id');
+                $customerId = $request->customer_id;
                 if($customerId){
                     // Update customer information if customer ID exists
                     $customer = Customers::find($customerId);
