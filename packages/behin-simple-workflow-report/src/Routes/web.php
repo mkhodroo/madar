@@ -43,6 +43,7 @@ use Illuminate\Support\Facades\Route;
 use Maatwebsite\Excel\Facades\Excel;
 use Behin\SimpleWorkflowReport\Controllers\Core\ImportCatalogListController;
 use Behin\SimpleWorkflowReport\Controllers\Core\ConsumablePartStatusHistoryController;
+use Behin\SimpleWorkflowReport\Controllers\Core\AssemblyProductController;
 
 Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['web', 'auth'])->group(function () {
     Route::get('index', [ReportController::class, 'index'])->name('index');
@@ -76,6 +77,8 @@ Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['we
     Route::post('counter-party/merge', [CounterPartyController::class, 'merge'])->name('counter-party.merge');
     Route::resource('counter-party', CounterPartyController::class);
     Route::resource('phonebook', PhonebookController::class)->except(['show']);
+
+    Route::resource('assembly-products', AssemblyProductController::class)->except(['show'])->middleware('access:مدیریت محصولات مونتاژی');
 
     Route::get('goods-in', [GoodsInReportController::class, 'index'])->name('goods-in.index')->middleware('access:گزارش ورود کالاها در نگهبانی');
     Route::get('missions', [MissionsReportController::class, 'index'])->name('missions.index')->middleware('access:گزارش ماموریت');

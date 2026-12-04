@@ -642,6 +642,19 @@
                                 </div>
                             @endif
 
+                            @if (access('مدیریت محصولات مونتاژی'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-sea">
+                                        <div class="report-box-icon"><i class="fa fa-cubes"></i></div>
+                                        <div class="report-box-content">
+                                            <h5>محصولات مونتاژی</h5>
+                                            <p>تعریف محصول و قطعات موردنیاز مونتاژ</p>
+                                            <a href="{{ route('simpleWorkflowReport.assembly-products.index') }}" class="btn btn-light btn-sm">مدیریت محصولات</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+
                             
 
                             @if (access('تنخواه گردانی'))
