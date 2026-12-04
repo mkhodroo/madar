@@ -297,12 +297,12 @@
                     </div>
                 @endif
 
-                <div class="card">
-                    <div class="card-header">گزارش‌های گردش کار</div>
-
-                    <div class="card-body">
-                        <div class="row reports-grid">
-
+                <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">فرایندها</div>
+                                    <div class="card-body">
+                                        <div class="row reports-grid">
                             @foreach ($processes as $process)
                                 @if (auth()->user()->access('خلاصه گزارش فرایند: ' . $process->name))
                                     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
@@ -322,7 +322,6 @@
                                     </div>
                                 @endif
                             @endforeach
-
                             @if (auth()->user()->access('گزارش مپاسنتر'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-purple">
@@ -338,7 +337,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (auth()->user()->access('پرونده های حذف شده'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-red">
@@ -354,7 +352,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (auth()->user()->access('دفتر تلفن'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-green">
@@ -370,7 +367,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (auth()->user()->access('امور جاری: گزارش فرایند های داخلی و خارجی'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-orange">
@@ -386,7 +382,16 @@
                                     </div>
                                 </div>
                             @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">مالی</div>
+                                    <div class="card-body">
+                                        <div class="row reports-grid">
                             @if (auth()->user()->access('گزارش درآمد تقریبی'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-teal">
@@ -402,23 +407,6 @@
                                     </div>
                                 </div>
                             @endif
-
-                            {{-- @if (auth()->user()->access('گزارش کل تعیین هزینه ها و دریافت هزینه ها'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-brown">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-credit-card"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>هزینه ها</h5>
-                                            <p>گزارش کامل تعیین هزینه ها و دریافت هزینه ها</p>
-                                            <a href="{{ route('simpleWorkflowReport.fin.allPayments') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
                             @if (auth()->user()->access('گزارش چک ها'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-pink">
@@ -434,102 +422,6 @@
                                     </div>
                                 </div>
                             @endif
-
-                            {{-- @if (auth()->user()->access('گزارش حساب دفتری'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-slate">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-book"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>حساب دفتری</h5>
-                                            <p>گزارش کامل حساب دفتری</p>
-                                            <a href="{{ route('simpleWorkflowReport.on-credit-report.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
-                            {{-- @if (auth()->user()->access('گزارش بدهکاران'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-dark">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-user-times"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>بدهکاران</h5>
-                                            <p>گزارش کامل بدهکاران</p>
-                                            <a href="{{ route('simpleWorkflowReport.on-credit-report.showAll') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
-                            @if (auth()->user()->access('گزارش اقدامات پرسنل'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-violet">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-users"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش اقدامات پرسنل</h5>
-                                            <p>گزارش کامل</p>
-                                            <a href="{{ route('simpleWorkflowReport.personel-activity.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (auth()->user()->access('گزارش روزانه'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-lime">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-calendar"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش روزانه پرسنل</h5>
-                                            <p>گزارش کامل</p>
-                                            <a href="{{ route('simpleWorkflowReport.daily-report.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (auth()->user()->access('گزارش جرایم پیامک ها'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-amber">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-bell"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش جرایم و پاداش ها</h5>
-                                            <p>گزارش کامل</p>
-                                            <a href="{{ route('simpleWorkflowReport.daily-report.reminder-summary') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            {{-- @if (auth()->user()->access('گزارش لیست طلبکاران'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-brown">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-list"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش لیست طلبکاران</h5>
-                                            <p>گزارش کامل لیست طلبکاران</p>
-                                            <a href="" class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif --}}
-
                             @if (auth()->user()->access('گزارش دفتر معین'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-navy">
@@ -545,7 +437,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (auth()->user()->access('گزارش تنخواه'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-olive">
@@ -561,7 +452,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (auth()->user()->access('گزارش لیست مساعده پرسنل'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-rose">
@@ -577,86 +467,6 @@
                                     </div>
                                 </div>
                             @endif
-
-                            @if (access('گزارش ورود کالاها در نگهبانی'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-sky">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-sign-in"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش ورود کالاها در نگهبانی</h5>
-                                            <p>گزارش کامل ورود کالاها در نگهبانی</p>
-                                            <a href="{{ route('simpleWorkflowReport.goods-in.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (access('گزارش ماموریت'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-fuchsia">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-briefcase"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش ماموریت</h5>
-                                            <p>گزارش کامل ماموریت</p>
-                                            <a href="{{ route('simpleWorkflowReport.missions.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (auth()->user()->access('گزارش لیست حقوق پرسنل'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-sea">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-money"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش لیست حقوق پرسنل</h5>
-                                            <p>گزارش کامل بدهکاران</p>
-                                            <a href="{{ route('simpleWorkflowReport.employee-salaries.index') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (access('گزارش کالاهای امانی'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-brown">
-                                        <div class="report-box-icon">
-                                            <i class="fa fa-cubes"></i>
-                                        </div>
-                                        <div class="report-box-content">
-                                            <h5>گزارش لیست کالاهای امانی</h5>
-                                            <p>گزارش کالاهای امانی</p>
-                                            <a href="{{ route('simpleWorkflowReport.borrow-requests.report') }}"
-                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            @if (access('مدیریت محصولات مونتاژی'))
-                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-sea">
-                                        <div class="report-box-icon"><i class="fa fa-cubes"></i></div>
-                                        <div class="report-box-content">
-                                            <h5>محصولات مونتاژی</h5>
-                                            <p>تعریف محصول و قطعات موردنیاز مونتاژ</p>
-                                            <a href="{{ route('simpleWorkflowReport.assembly-products.index') }}" class="btn btn-light btn-sm">مدیریت محصولات</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            
-
                             @if (access('تنخواه گردانی'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-dark-green">
@@ -672,7 +482,6 @@
                                     </div>
                                 </div>
                             @endif
-
                             @if (access('گزارش دفتر رسمی'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-gray">
@@ -688,42 +497,148 @@
                                     </div>
                                 </div>
                             @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                            {{-- @if (access('گزارش درآمدها'))
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">پرسنل</div>
+                                    <div class="card-body">
+                                        <div class="row reports-grid">
+                            @if (auth()->user()->access('گزارش اقدامات پرسنل'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-teal">
+                                    <div class="report-box report-box-violet">
                                         <div class="report-box-icon">
-                                            <i class="fa fa-line-chart"></i>
+                                            <i class="fa fa-users"></i>
                                         </div>
                                         <div class="report-box-content">
-                                            <h5>درآمدها</h5>
-                                            <p>گزارش درآمدها</p>
-                                            <a href="{{ route('incomes-report.index') }}"
+                                            <h5>گزارش اقدامات پرسنل</h5>
+                                            <p>گزارش کامل</p>
+                                            <a href="{{ route('simpleWorkflowReport.personel-activity.index') }}"
                                                 class="btn btn-light btn-sm">مشاهده گزارش</a>
                                         </div>
                                     </div>
                                 </div>
                             @endif
-
-                            @if (access('گزارش هزینه‌ها'))
+                            @if (auth()->user()->access('گزارش روزانه'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-                                    <div class="report-box report-box-red">
+                                    <div class="report-box report-box-lime">
                                         <div class="report-box-icon">
-                                            <i class="fa fa-credit-card"></i>
+                                            <i class="fa fa-calendar"></i>
                                         </div>
                                         <div class="report-box-content">
-                                            <h5>گزارش هزینه‌ها</h5>
-                                            <p>گزارش هزینه‌ها</p>
-                                            <a href="{{ route('outcomes-report.index') }}"
+                                            <h5>گزارش روزانه پرسنل</h5>
+                                            <p>گزارش کامل</p>
+                                            <a href="{{ route('simpleWorkflowReport.daily-report.index') }}"
                                                 class="btn btn-light btn-sm">مشاهده گزارش</a>
                                         </div>
                                     </div>
                                 </div>
-                            @endif --}}
+                            @endif
+                            @if (auth()->user()->access('گزارش جرایم پیامک ها'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-amber">
+                                        <div class="report-box-icon">
+                                            <i class="fa fa-bell"></i>
+                                        </div>
+                                        <div class="report-box-content">
+                                            <h5>گزارش جرایم و پاداش ها</h5>
+                                            <p>گزارش کامل</p>
+                                            <a href="{{ route('simpleWorkflowReport.daily-report.reminder-summary') }}"
+                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @if (access('گزارش ماموریت'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-fuchsia">
+                                        <div class="report-box-icon">
+                                            <i class="fa fa-briefcase"></i>
+                                        </div>
+                                        <div class="report-box-content">
+                                            <h5>گزارش ماموریت</h5>
+                                            <p>گزارش کامل ماموریت</p>
+                                            <a href="{{ route('simpleWorkflowReport.missions.index') }}"
+                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @if (auth()->user()->access('گزارش لیست حقوق پرسنل'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-sea">
+                                        <div class="report-box-icon">
+                                            <i class="fa fa-money"></i>
+                                        </div>
+                                        <div class="report-box-content">
+                                            <h5>گزارش لیست حقوق پرسنل</h5>
+                                            <p>گزارش کامل بدهکاران</p>
+                                            <a href="{{ route('simpleWorkflowReport.employee-salaries.index') }}"
+                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">محصولات و قطعات</div>
+                                    <div class="card-body">
+                                        <div class="row reports-grid">
+                            @if (access('گزارش ورود کالاها در نگهبانی'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-sky">
+                                        <div class="report-box-icon">
+                                            <i class="fa fa-sign-in"></i>
+                                        </div>
+                                        <div class="report-box-content">
+                                            <h5>گزارش ورود کالاها در نگهبانی</h5>
+                                            <p>گزارش کامل ورود کالاها در نگهبانی</p>
+                                            <a href="{{ route('simpleWorkflowReport.goods-in.index') }}"
+                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @if (access('گزارش کالاهای امانی'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-brown">
+                                        <div class="report-box-icon">
+                                            <i class="fa fa-cubes"></i>
+                                        </div>
+                                        <div class="report-box-content">
+                                            <h5>گزارش لیست کالاهای امانی</h5>
+                                            <p>گزارش کالاهای امانی</p>
+                                            <a href="{{ route('simpleWorkflowReport.borrow-requests.report') }}"
+                                                class="btn btn-light btn-sm">مشاهده گزارش</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                            @if (access('مدیریت محصولات مونتاژی'))
+                                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                    <div class="report-box report-box-sea">
+                                        <div class="report-box-icon"><i class="fa fa-cubes"></i></div>
+                                        <div class="report-box-content">
+                                            <h5>محصولات مونتاژی</h5>
+                                            <p>تعریف محصول و قطعات موردنیاز مونتاژ</p>
+                                            <a href="{{ route('simpleWorkflowReport.assembly-products.index') }}" class="btn btn-light btn-sm">مدیریت محصولات</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
