@@ -23,6 +23,51 @@ class ImportCatalogListController extends Controller
         return view('SimpleWorkflowReportView::Core.BorrowRequest.import-catalog-list');
     }
 
+    public function catalogIndex()
+    {
+        $catalogs = Catalog_list::query()->orderBy('name')->paginate(25);
+        return view('SimpleWorkflowReportView::Core.BorrowRequest.catalog-list', compact('catalogs'));
+    }
+
+    public function editCatalog($catalogId)
+    {
+        $catalogs = Catalog_list::query()->orderBy('name')->paginate(25);
+        $editing = Catalog_list::query()->findOrFail($catalogId);
+        return view('SimpleWorkflowReportView::Core.BorrowRequest.catalog-list', compact('catalogs', 'editing'));
+    }
+
+    public function storeCatalog(Request $request)
+    {
+        $data = $this->validatedCatalog($request);
+        $catalog = new Catalog_list();
+        $catalog->forceFill($data)->save();
+
+        return redirect()->route('simpleWorkflowReport.borrow-requests.catalog-list.index')->with('success', 'کاتالوگ با موفقیت ثبت شد.');
+    }
+
+    public function updateCatalog(Request $request, $catalogId)
+    {
+        $data = $this->validatedCatalog($request);
+        $catalog = Catalog_list::query()->findOrFail($catalogId);
+        $catalog->forceFill($data)->save();
+
+        return redirect()->route('simpleWorkflowReport.borrow-requests.catalog-list.index')->with('success', 'کاتالوگ با موفقیت ویرایش شد.');
+    }
+
+    private function validatedCatalog(Request $request): array
+    {
+        return $request->validate([
+            'case_id' => 'nullable|string|max:255',
+            'case_number' => 'nullable|string|max:255',
+            'number' => 'nullable|string|max:255',
+            'name' => 'required|string|max:255',
+            'categories' => 'nullable|string',
+            'model' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+            'category' => 'nullable|string|max:255',
+        ]);
+    }
+
     public function importCatalogListFromExcel(Request $request)
     {
         

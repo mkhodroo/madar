@@ -68,6 +68,10 @@ Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['we
         Route::get('import-catalog-list', [ImportCatalogListController::class, 'index'])->name('import-catalog-list.index');
         //import catalog list from excel
         Route::post('import-catalog-list', [ImportCatalogListController::class, 'importCatalogListFromExcel'])->name('import-catalog-list');
+        Route::get('catalog-list', [ImportCatalogListController::class, 'catalogIndex'])->name('catalog-list.index');
+        Route::get('catalog-list/{catalogId}/edit', [ImportCatalogListController::class, 'editCatalog'])->name('catalog-list.edit');
+        Route::post('catalog-list', [ImportCatalogListController::class, 'storeCatalog'])->name('catalog-list.store');
+        Route::put('catalog-list/{catalogId}', [ImportCatalogListController::class, 'updateCatalog'])->name('catalog-list.update');
     });
 
 

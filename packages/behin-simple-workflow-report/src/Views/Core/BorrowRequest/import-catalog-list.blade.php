@@ -48,6 +48,7 @@
                 </div>
                 
                 <button class="btn btn-primary" type="submit">Import Excel</button>
+                <a href="{{ route('simpleWorkflowReport.borrow-requests.catalog-list.index') }}" class="btn btn-outline-primary">مدیریت کاتالوگ‌های ثبت‌شده</a>
                 <a href="{{ route('simpleWorkflowReport.borrow-requests.index') }}" class="btn btn-secondary">Cancel</a>
             </form>
         </div>
