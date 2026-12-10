@@ -75,7 +75,7 @@ class BorrowRequestController extends Controller
         );
         if($data['item_source'] === 'catalog' && $data['catalog_search']) {
             $item = Catalog_list::where('id', $data['catalog_search'])->first();
-            $data['item_name'] = $item?->name;
+            $data['item_name'] = $item?->name . " | " . $item?->description;
             $data['item_number'] = $item?->number;
             $data['item_category'] = $item?->category;
             $data['item_model'] = $item?->model;
