@@ -202,14 +202,6 @@ class BorrowRequestController extends Controller
             return redirect()->back()->with('warning', 'درخواست در انتظار تایید بازگشت نیست.');
         }
 
-        $now = Jalalian::now();
-
-        $borrowRequest->setReturnConfirmation([
-            'by' => Auth::id(),
-            'at' => $now->format('Y-m-d'),
-            'at_alt' => $now->toCarbon()->timestamp,
-        ]);
-
         $borrowRequest->status = config('simpleWorkflowReport.borrow_requests.statuses.returned.key');
         $borrowRequest->updated_by = Auth::id();
         $borrowRequest->save();
