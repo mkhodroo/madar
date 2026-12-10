@@ -42,7 +42,7 @@
                                     <input class="form-check-input" type="radio" name="item_source" id="item_source_catalog" value="catalog" checked>
                                     <label class="form-check-label" for="item_source_catalog">کاتالوگ</label>
                                 </div>
-                                @if (access('مدیریت نقشه‌ها'))
+                                @if (access('امکان درخواست نقشه از انبار در کالای امانی'))
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="item_source" id="item_source_map" value="map">
                                         <label class="form-check-label" for="item_source_map">نقشه</label>
