@@ -44,6 +44,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Behin\SimpleWorkflowReport\Controllers\Core\ImportCatalogListController;
 use Behin\SimpleWorkflowReport\Controllers\Core\ConsumablePartStatusHistoryController;
 use Behin\SimpleWorkflowReport\Controllers\Core\AssemblyProductController;
+use Behin\SimpleWorkflowReport\Controllers\Core\MapImportController;
 
 Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['web', 'auth'])->group(function () {
     Route::get('index', [ReportController::class, 'index'])->name('index');
@@ -74,6 +75,15 @@ Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['we
         Route::put('catalog-list/{catalogId}', [ImportCatalogListController::class, 'updateCatalog'])->name('catalog-list.update');
     });
 
+
+    Route::prefix('maps')->name('maps.')->controller(MapImportController::class)->group(function () {
+        Route::get('import', 'importIndex')->name('import.index');
+        Route::post('import', 'import')->name('import');
+        Route::get('', 'index')->name('index');
+        Route::get('{mapId}/edit', 'edit')->name('edit');
+        Route::post('', 'store')->name('store');
+        Route::put('{mapId}', 'update')->name('update');
+    });
 
     Route::post('external-internal/search', [ExternalAndInternalReportController::class, 'search'])->name('external-internal.search');
     Route::get('external-internal-archive', [ExternalAndInternalReportController::class, 'archive'])->name('external-internal-archive');
