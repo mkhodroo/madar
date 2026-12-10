@@ -62,7 +62,7 @@ class BorrowRequestController extends Controller
             'item_source' => 'required|string',
             'catalog_search' => 'string',
             'item_name' => 'string',
-            'quantity' => 'required|numeric|min:1',
+            'quantity' => 'nullable|numeric|min:1|required_if:item_source,manual',
             'item_id' => 'nullable|string',
             'case_id' => 'nullable|integer',
             'case_number' => 'nullable|string',

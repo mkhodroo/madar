@@ -74,6 +74,8 @@
                                         catalogField.classList.toggle('d-none', useManual);
                                         itemName.disabled = !useManual;
                                         itemName.required = useManual;
+                                        const quantity = document.querySelector('input[name="quantity"]');
+                                        if (quantity) quantity.required = useManual;
                                         catalogField.querySelectorAll('input, select, textarea').forEach((field) => {
                                             field.disabled = useManual;
                                         });
