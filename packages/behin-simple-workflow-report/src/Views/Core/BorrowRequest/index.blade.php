@@ -42,6 +42,12 @@
                                     <input class="form-check-input" type="radio" name="item_source" id="item_source_catalog" value="catalog" checked>
                                     <label class="form-check-label" for="item_source_catalog">کاتالوگ</label>
                                 </div>
+                                @if (access('مدیریت نقشه‌ها'))
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="item_source" id="item_source_map" value="map">
+                                        <label class="form-check-label" for="item_source_map">نقشه</label>
+                                    </div>
+                                @endif
                             </div>
                             <div class="col-md-4">
                                 <div id="manual_item_field" class="d-none">
@@ -59,30 +65,47 @@
                                         'fieldValueAlt' => null,
                                     ])
                                 </div>
+                                @if (access('مدیریت نقشه‌ها'))
+                                    <div id="map_item_field" class="d-none">
+                                        @include('SimpleWorkflowView::Core.Form.field-generator', [
+                                            'fieldName' => 'map_search',
+                                            'fieldId' => 'map_search',
+                                            'fieldClass' => 'col-sm-12 text-center',
+                                            'readOnly' => false,
+                                            'required' => false,
+                                            'fieldValue' => null,
+                                            'fieldValueAlt' => null,
+                                        ])
+                                    </div>
+                                @endif
                             </div>
                             <script>
                                 (() => {
                                     const manualChoice = document.getElementById('item_source_manual');
                                     const catalogChoice = document.getElementById('item_source_catalog');
+                                    const mapChoice = document.getElementById('item_source_map');
                                     const manualField = document.getElementById('manual_item_field');
                                     const catalogField = document.getElementById('catalog_item_field');
+                                    const mapField = document.getElementById('map_item_field');
                                     const itemName = document.getElementById('item_name');
 
                                     const updateItemSource = () => {
                                         const useManual = manualChoice.checked;
+                                        const useMap = mapChoice?.checked;
                                         manualField.classList.toggle('d-none', !useManual);
-                                        catalogField.classList.toggle('d-none', useManual);
+                                        catalogField.classList.toggle('d-none', useManual || useMap);
+                                        mapField?.classList.toggle('d-none', !useMap);
                                         itemName.disabled = !useManual;
                                         itemName.required = useManual;
                                         const quantity = document.querySelector('input[name="quantity"]');
                                         if (quantity) quantity.required = useManual;
-                                        catalogField.querySelectorAll('input, select, textarea').forEach((field) => {
-                                            field.disabled = useManual;
-                                        });
+                                        catalogField.querySelectorAll('input, select, textarea').forEach((field) => field.disabled = useManual || useMap);
+                                        mapField?.querySelectorAll('input, select, textarea').forEach((field) => field.disabled = !useMap);
                                     };
 
                                     manualChoice.addEventListener('change', updateItemSource);
                                     catalogChoice.addEventListener('change', updateItemSource);
+                                    mapChoice?.addEventListener('change', updateItemSource);
                                     updateItemSource();
                                 })();
                             </script>

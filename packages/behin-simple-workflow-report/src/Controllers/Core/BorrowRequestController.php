@@ -7,6 +7,7 @@ use BehinUserRoles\Models\User;
 use Behin\SimpleWorkflow\Jobs\SendPushNotification;
 use Behin\SimpleWorkflow\Models\Entities\Borrow_requests;
 use Behin\SimpleWorkflow\Models\Entities\Catalog_list;
+use Behin\SimpleWorkflow\Models\Entities\Map_catalog as MapCatalog;
 use Behin\SimpleWorkflowReport\Exports\BorrowRequestsExport;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -61,6 +62,7 @@ class BorrowRequestController extends Controller
         $data = $request->validate([
             'item_source' => 'required|string',
             'catalog_search' => 'string',
+            'map_search' => 'string',
             'item_name' => 'string',
             'quantity' => 'nullable|numeric|min:1|required_if:item_source,manual',
             'item_id' => 'nullable|string',
@@ -79,6 +81,14 @@ class BorrowRequestController extends Controller
             $data['item_number'] = $item?->number;
             $data['item_category'] = $item?->category;
             $data['item_model'] = $item?->model;
+        }
+        if ($data['item_source'] === 'map') {
+            if (!access('مدیریت نقشه‌ها')) {
+                return redirect()->back()->with('warning', 'شما دسترسی ثبت درخواست نقشه را ندارید.');
+            }
+
+            $item = MapCatalog::where('id', $data['map_search'] ?? null)->first();
+            $data['item_name'] = $item?->name . ($item?->description ? ' | ' . $item->description : '');
         }
         if ($data['item_source'] === 'manual' && !$data['item_name']) {
             return redirect()->back()->with('warning', 'نام کالا یا کاتالوگ اجباریست');
