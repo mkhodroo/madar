@@ -29,25 +29,25 @@
                 <div class="card">
                     <div class="card-header">ثبت درخواست جدید</div>
                     <div class="card-body">
-                        <form method="POST" action="{{ route('simpleWorkflowReport.borrow-requests.store') }}"
-                            class="row g-2">
+                        <form method="POST" action="{{ route('simpleWorkflowReport.borrow-requests.store') }}" class="row g-2">
                             @csrf
                             <div class="col-12">
                                 <label class="form-label d-block">روش انتخاب کالا</label>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_manual" value="manual">
+                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_manual"
+                                        value="manual">
                                     <label class="form-check-label" for="item_source_manual">نام کالا</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_catalog" value="catalog" checked>
+                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_catalog"
+                                        value="catalog" checked>
                                     <label class="form-check-label" for="item_source_catalog">کاتالوگ</label>
                                 </div>
-                                @if (access('امکان درخواست نقشه از انبار در کالای امانی'))
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="radio" name="item_source" id="item_source_map" value="map">
-                                        <label class="form-check-label" for="item_source_map">نقشه</label>
-                                    </div>
-                                @endif
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="item_source" id="item_source_map"
+                                        value="map">
+                                    <label class="form-check-label" for="item_source_map">نقشه</label>
+                                </div>
                             </div>
                             <div class="col-md-4">
                                 <div id="manual_item_field" class="d-none">
@@ -258,14 +258,12 @@
                                                 class="row g-1">
                                                 @csrf
                                                 <div class="col-md-6">
-                                                    <input type="text" name="delivered_at"
-                                                        class="form-control persian-datetime" placeholder="تاریخ تحویل"
-                                                        required>
+                                                    <input type="text" name="delivered_at" class="form-control persian-datetime"
+                                                        placeholder="تاریخ تحویل" required>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <input type="text" name="expected_return_date"
-                                                        class="form-control persian-datetime"
-                                                        placeholder="تاریخ بازگشت احتمالی">
+                                                        class="form-control persian-datetime" placeholder="تاریخ بازگشت احتمالی">
                                                 </div>
                                                 <div class="col-12 mt-2">
                                                     <button class="btn btn-sm btn-primary" type="submit">ثبت تحویل</button>
@@ -320,7 +318,8 @@
                                         <td>
                                             <div>{{ $request->item_name }}</div>
                                             <div class="text-muted small">درخواست‌کننده:
-                                                {{ getUserInfo($request->requester_id)?->name ?? '' }}</div>
+                                                {{ getUserInfo($request->requester_id)?->name ?? '' }}
+                                            </div>
                                         </td>
                                         <td>{{ $request->delivered_at ?? '' }}</td>
                                         <td>{{ $request->expected_return_date ?? '' }}</td>
@@ -330,20 +329,19 @@
                                                 class="row g-1">
                                                 @csrf
                                                 <div class="col-12">
-                                                    <input type="text" name="delivered_at"
-                                                        class="form-control persian-datetime" placeholder="تاریخ تحویل"
+                                                    <input type="text" name="delivered_at" class="form-control persian-datetime"
+                                                        placeholder="تاریخ تحویل"
                                                         value="{{ $request->delivered_at ?? ($request->delivered_at ? toJalali($request->delivered_at)->format('Y-m-d') : '') }}"
                                                         required>
                                                 </div>
                                                 <div class="col-12 mt-1">
                                                     <input type="text" name="expected_return_date"
-                                                        class="form-control persian-datetime"
-                                                        placeholder="تاریخ بازگشت احتمالی"
+                                                        class="form-control persian-datetime" placeholder="تاریخ بازگشت احتمالی"
                                                         value="{{ $request->expected_return_date ?? ($request->expected_return_date ? toJalali($request->expected_return_date)->format('Y-m-d') : '') }}">
                                                 </div>
                                                 <div class="col-12 mt-2">
-                                                    <button class="btn btn-sm btn-outline-primary w-100"
-                                                        type="submit">ویرایش تاریخ‌ها</button>
+                                                    <button class="btn btn-sm btn-outline-primary w-100" type="submit">ویرایش
+                                                        تاریخ‌ها</button>
                                                 </div>
                                             </form>
                                         </td>
