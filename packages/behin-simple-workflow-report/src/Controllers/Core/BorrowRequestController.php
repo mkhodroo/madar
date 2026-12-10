@@ -83,10 +83,6 @@ class BorrowRequestController extends Controller
             $data['item_model'] = $item?->model;
         }
         if ($data['item_source'] === 'map') {
-            if (!access('مدیریت نقشه‌ها')) {
-                return redirect()->back()->with('warning', 'شما دسترسی ثبت درخواست نقشه را ندارید.');
-            }
-
             $item = MapCatalog::where('id', $data['map_search'] ?? null)->first();
             $data['item_name'] = $item?->name . ($item?->description ? ' | ' . $item->description : '');
         }
