@@ -522,7 +522,7 @@
                                 @if ($request->actual_return_date_alt)
                                     {{ toJalali((int) $request->actual_return_date_alt)->format('Y-m-d H:i:s') }}
                                 @elseif ($request->actual_return_date)
-                                    {{ toJalali($request->actual_return_date)->format('Y-m-d H:i:s') }}
+                                    {{ $request->actual_return_date }}
                                 @else
                                     ـ
                                 @endif

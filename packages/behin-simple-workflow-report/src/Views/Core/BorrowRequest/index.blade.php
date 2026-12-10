@@ -358,7 +358,7 @@
                                         <td>{{ getUserInfo($request->requester_id)->name ?? '' }}</td>
                                         <td>
                                             @if ($request->actual_return_date)
-                                                {{ toJalali($request->actual_return_date)->format('Y-m-d') }}
+                                                {{ $request->actual_return_date }}
                                             @else
                                                 ـ
                                             @endif

@@ -136,7 +136,7 @@ class BorrowRequestController extends Controller
             return redirect()->back()->with('warning', 'تنها درخواست‌کننده می‌تواند تحویل کالا را ثبت کند.');
         }
 
-        $now = Jalalian::now();
+        $now = Jalalian::now('Asia/Tehran');
 
         $borrowRequest->update([
             'actual_return_date' => $now->format('Y-m-d'),
