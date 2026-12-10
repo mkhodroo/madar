@@ -322,6 +322,22 @@
                                     </div>
                                 @endif
                             @endforeach
+                            @if (auth()->user()->access('مدیریت کاتالوگ‌ها'))
+                            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                <div class="report-box report-box-purple">
+                                    <div class="report-box-icon">
+                                        <i class="fa fa-list"></i>
+                                    </div>
+                                    <div class="report-box-content">
+                                        <h5>مدیریت کاتالوگ‌ها</h5>
+                                        <p>ثبت، ویرایش و ورود کاتالوگ‌ها از اکسل</p>
+                                        <a href="{{ route('simpleWorkflowReport.borrow-requests.catalog-list.index') }}"
+                                            class="btn btn-light btn-sm">مدیریت کاتالوگ‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+                            @if (auth()->user()->access('مدیریت نقشه‌ها'))
                             <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                 <div class="report-box report-box-green">
                                     <div class="report-box-icon">
@@ -335,6 +351,7 @@
                                     </div>
                                 </div>
                             </div>
+                            @endif
                             @if (auth()->user()->access('گزارش مپاسنتر'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-purple">
