@@ -42,7 +42,11 @@ class MapImportController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate(['name' => 'required|string|max:255', 'description' => 'nullable|string']);
+        return $request->validate([
+            'name' => 'required|string|max:255',
+            'number' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
+        ]);
     }
 
     public function import(Request $request)
@@ -56,6 +60,7 @@ class MapImportController extends Controller
 
         $headers = array_map(fn ($header) => mb_strtolower(trim(str_replace('*', '', (string) $header))), array_shift($rows));
         $nameColumn = array_search('name', $headers, true);
+        $numberColumn = array_search('number', $headers, true);
         $descriptionColumn = array_search('description', $headers, true);
         if ($nameColumn === false) {
             return back()->withErrors(['file' => 'ستون name در فایل یافت نشد.']);
@@ -66,6 +71,7 @@ class MapImportController extends Controller
             $name = trim((string) ($row[$nameColumn] ?? ''));
             if ($name === '') continue;
             MapCatalog::updateOrCreate(['name' => $name], [
+                'number' => $numberColumn === false ? null : ($row[$numberColumn] ?? null),
                 'description' => $descriptionColumn === false ? null : ($row[$descriptionColumn] ?? null),
             ]);
             $count++;
