@@ -60,8 +60,8 @@ class BorrowRequestController extends Controller
     {
         $data = $request->validate([
             'item_source' => 'required|string',
-            'catalog_search' => 'required_with:item_name|string',
-            'item_name' => 'required_with:catalog_search|string',
+            'catalog_search' => 'string',
+            'item_name' => 'string',
             'quantity' => 'required|numeric|min:1',
             'item_id' => 'nullable|string',
             'case_id' => 'nullable|integer',
