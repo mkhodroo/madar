@@ -65,19 +65,17 @@
                                         'fieldValueAlt' => null,
                                     ])
                                 </div>
-                                @if (access('مدیریت نقشه‌ها'))
-                                    <div id="map_item_field" class="d-none">
-                                        @include('SimpleWorkflowView::Core.Form.field-generator', [
-                                            'fieldName' => 'map_search',
-                                            'fieldId' => 'map_search',
-                                            'fieldClass' => 'col-sm-12 text-center',
-                                            'readOnly' => false,
-                                            'required' => false,
-                                            'fieldValue' => null,
-                                            'fieldValueAlt' => null,
-                                        ])
-                                    </div>
-                                @endif
+                                <div id="map_item_field" class="d-none">
+                                    @include('SimpleWorkflowView::Core.Form.field-generator', [
+                                        'fieldName' => 'map_search',
+                                        'fieldId' => 'map_search',
+                                        'fieldClass' => 'col-sm-12 text-center',
+                                        'readOnly' => false,
+                                        'required' => false,
+                                        'fieldValue' => null,
+                                        'fieldValueAlt' => null,
+                                    ])
+                                </div>
                             </div>
                             <script>
                                 (() => {
