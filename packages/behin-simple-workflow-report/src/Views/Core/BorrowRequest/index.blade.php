@@ -146,7 +146,7 @@
                                     <div>{{ $request->item_number ?? '' }}</div>
                                 </td>
                                 <td>
-                                    <div>{{ $request->item_name }}</div>
+                                    <div>{{ $request->item_name }} | {{ $request->item_description ?? '' }}</div>
                                     @if ($request->item_id)
                                         <div class="text-muted small">شناسه: {{ $request->item_id }}</div>
                                     @endif
@@ -226,7 +226,7 @@
                                 @forelse ($pendingDeliveries as $request)
                                     <tr>
                                         <td>{{ $request->item_number ?? '' }}</td>
-                                        <td>{{ $request->item_name }}</td>
+                                        <td>{{ $request->item_name }} | {{ $request->item_description ?? '' }}</td>
                                         <td>{{ getUserInfo($request->requester_id)->name }}</td>
                                         <td>{{ $request->quantity }}</td>
                                         <td>
