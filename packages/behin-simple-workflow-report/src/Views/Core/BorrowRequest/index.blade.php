@@ -128,6 +128,7 @@
                 <table class="table table-bordered align-middle">
                     <thead>
                         <tr>
+                            <th>شماره کالا</th>
                             <th>کالا</th>
                             <th>تعداد</th>
                             <th>وضعیت</th>
@@ -139,6 +140,9 @@
                     <tbody>
                         @forelse ($myRequests as $request)
                             <tr>
+                                <td>
+                                    <div>{{ $request->item_number ?? '' }}</div>
+                                </td>
                                 <td>
                                     <div>{{ $request->item_name }}</div>
                                     @if ($request->item_id)
@@ -208,6 +212,7 @@
                         <table class="table table-bordered align-middle">
                             <thead>
                                 <tr>
+                                    <th>شماره کالا</th>
                                     <th>کالا</th>
                                     <th>درخواست‌کننده</th>
                                     <th>تعداد</th>
@@ -218,6 +223,7 @@
                             <tbody>
                                 @forelse ($pendingDeliveries as $request)
                                     <tr>
+                                        <td>{{ $request->item_number ?? '' }}</td>
                                         <td>{{ $request->item_name }}</td>
                                         <td>{{ getUserInfo($request->requester_id)->name }}</td>
                                         <td>{{ $request->quantity }}</td>

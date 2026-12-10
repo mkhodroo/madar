@@ -74,7 +74,11 @@ class BorrowRequestController extends Controller
             route('simpleWorkflowReport.borrow-requests.index')
         );
         if($data['item_source'] === 'catalog' && $data['catalog_search']) {
-            $data['item_name'] = Catalog_list::where('id', $data['catalog_search'])->first()?->name;
+            $item = Catalog_list::where('id', $data['catalog_search'])->first();
+            $data['item_name'] = $item?->name;
+            $data['item_number'] = $item?->number;
+            $data['item_category'] = $item?->category;
+            $data['item_model'] = $item?->model;
         }
         if ($data['item_source'] === 'manual' && !$data['item_name']) {
             return redirect()->back()->with('warning', 'نام کالا یا کاتالوگ اجباریست');
