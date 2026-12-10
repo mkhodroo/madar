@@ -322,7 +322,7 @@
                                     </div>
                                 @endif
                             @endforeach
-                            @if (auth()->user()->access('مدیریت کاتالوگ‌ها'))
+                            @if (access('مدیریت کاتالوگ‌ها'))
                             <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                 <div class="report-box report-box-purple">
                                     <div class="report-box-icon">
