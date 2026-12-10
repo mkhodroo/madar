@@ -19,8 +19,8 @@
                 @csrf
                 @if ($values) @method('PUT') @endif
                 @foreach ([
-                    'case_id' => 'شناسه پرونده', 'case_number' => 'شماره پرونده', 'number' => 'شماره کالا',
-                    'name' => 'نام', 'categories' => 'دسته‌ها', 'model' => 'مدل',
+                    'number' => 'شماره کاتالوگ',
+                    'name' => 'نام','model' => 'مدل',
                     'description' => 'توضیحات', 'category' => 'دسته‌بندی'
                 ] as $field => $label)
                     <div class="col-md-3">
