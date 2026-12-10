@@ -322,6 +322,19 @@
                                     </div>
                                 @endif
                             @endforeach
+                            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                <div class="report-box report-box-green">
+                                    <div class="report-box-icon">
+                                        <i class="fa fa-map"></i>
+                                    </div>
+                                    <div class="report-box-content">
+                                        <h5>مدیریت نقشه‌ها</h5>
+                                        <p>ثبت، ویرایش و ورود نقشه‌ها از اکسل</p>
+                                        <a href="{{ route('simpleWorkflowReport.maps.index') }}"
+                                            class="btn btn-light btn-sm">مدیریت نقشه‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
                             @if (auth()->user()->access('گزارش مپاسنتر'))
                                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                                     <div class="report-box report-box-purple">
